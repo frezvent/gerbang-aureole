@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Gerbang Aureole</title>
+<meta name="claude:search" content="Halaman teka-teki bertema fantasi perjalanan. Pengunjung memasukkan kata sandi, lalu menjawab lima soal pilihan ganda tentang materi medik di depan sebuah peti. Tampilannya malam berbintang dengan dua pintu gerbang yang membuka. Mirip escape room sederhana atau gerbang kata sandi.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Marcellus&display=swap" rel="stylesheet">
+<style>
+/* Layout: satu kolom sempit di tengah langit malam, dua daun gerbang membuka ke arah kuis. */
+:root{
+  --ink:#0b1020;
+  --night:#121a33;
+  --moon:#e8efff;
+  --mist:#9aa8cc;
+  --flower:#a8e6d6;
+  --bite:#e0736b;
+  --display:"Marcellus","Palatino Linotype",Georgia,serif;
+  --body:"EB Garamond",Georgia,"Times New Roman",serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{
+  background:
+    radial-gradient(1.5px 1.5px at 12% 18%,#fff8 50%,transparent 51%),
+    radial-gradient(1px 1px at 28% 62%,#fff7 50%,transparent 51%),
+    radial-gradient(1.5px 1.5px at 47% 12%,#fff9 50%,transparent 51%),
+    radial-gradient(1px 1px at 63% 44%,#fff6 50%,transparent 51%),
+    radial-gradient(1.5px 1.5px at 78% 22%,#fff8 50%,transparent 51%),
+    radial-gradient(1px 1px at 88% 70%,#fff7 50%,transparent 51%),
+    radial-gradient(1px 1px at 36% 86%,#fff6 50%,transparent 51%),
+    linear-gradient(180deg,var(--ink),var(--night));
+  color:var(--moon);
+  font-family:var(--body);
+  font-size:19px;
+  line-height:1.55;
+}
+main{max-width:34rem;margin:0 auto;padding:2.5rem 1.25rem 4rem}
+h1{font-family:var(--display);font-weight:400;font-size:2.4rem;letter-spacing:.04em;margin:0 0 .25rem;text-wrap:balance}
+.sub{color:var(--mist);font-style:italic;margin:0 0 2rem}
+.panel{border:1px solid #9aa8cc33;background:#ffffff08;border-radius:6px;padding:1.4rem 1.4rem 1.6rem}
+.panel p{margin:0 0 1rem}
+label{display:block;font-family:var(--display);letter-spacing:.06em;color:var(--flower);margin-bottom:.5rem}
+input[type=text]{width:100%;background:#0b1020aa;border:1px solid #9aa8cc66;border-radius:4px;color:var(--moon);font:inherit;font-size:1.15rem;letter-spacing:.12em;text-transform:uppercase;padding:.7rem .8rem}
+input[type=text]:focus-visible,button:focus-visible{outline:2px solid var(--flower);outline-offset:2px}
+button{font:inherit;cursor:pointer;border-radius:4px}
+.go{margin-top:.9rem;background:var(--flower);color:var(--ink);border:0;padding:.65rem 1.3rem;font-family:var(--display);letter-spacing:.08em}
+.go:hover{filter:brightness(1.08)}
+.msg{min-height:1.6em;margin:.9rem 0 0;color:var(--mist);font-style:italic}
+.msg.bad{color:var(--bite)}
+.doors{position:relative;height:9rem;margin:0 0 1.5rem;overflow:hidden;border-radius:6px;border:1px solid #9aa8cc33;background:#05080f}
+.door{position:absolute;top:0;bottom:0;width:50%;background:linear-gradient(90deg,#1b2548,#232f5c);transition:transform 1.6s cubic-bezier(.65,0,.25,1)}
+.door.l{left:0;border-right:1px solid #9aa8cc55}
+.door.r{right:0;border-left:1px solid #9aa8cc55}
+.doors .glow{position:absolute;inset:0;background:radial-gradient(60% 90% at 50% 100%,#a8e6d655,transparent 70%);opacity:0;transition:opacity 1.6s}
+.doors.open .l{transform:translateX(-100%)}
+.doors.open .r{transform:translateX(100%)}
+.doors.open .glow{opacity:1}
+.hidden{display:none!important}
+.progress{color:var(--mist);font-size:.95rem;margin:0 0 .6rem;letter-spacing:.04em}
+.q{font-size:1.2rem;margin:0 0 1rem}
+.opts{display:grid;gap:.6rem;margin:0;padding:0;list-style:none}
+.opts button{width:100%;text-align:left;background:#0b1020aa;color:var(--moon);border:1px solid #9aa8cc55;padding:.7rem .9rem}
+.opts button:hover{border-color:var(--flower)}
+.shake{animation:shake .5s}
+@keyframes shake{20%{transform:translateX(-8px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(3px)}}
+.bitten{border-color:var(--bite)!important}
+.reveal a{color:var(--flower)}
+.reveal .link{display:inline-block;margin-top:.4rem;padding:.6rem 1.1rem;border:1px solid var(--flower);border-radius:4px;text-decoration:none;font-family:var(--display);letter-spacing:.06em}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<h1>Gerbang Aureole</h1>
+<p class="sub">Di depan gerbang ada sebuah peti yang terlalu rapi untuk berada di tempat seperti ini.</p>
+
+<div class="doors" id="doors" aria-hidden="true"><div class="glow"></div><div class="door l"></div><div class="door r"></div></div>
+
+<section class="panel" id="gate">
+  <p>Gerbang ini hanya terbuka bagi yang bisa mengucapkan kata Flamme dengan benar, tanpa spasi dan tanpa menebak.</p>
+  <label for="kata">Kata sandi</label>
+  <input type="text" id="kata" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="40">
+  <button class="go" id="ucap" type="button">Ucapkan</button>
+  <p class="msg" id="gateMsg" role="status"></p>
+</section>
+
+<section class="panel hidden" id="quiz">
+  <p>Gerbang terbuka sedikit. Di baliknya ada peti, dan ada yang bergerak di dalamnya. Jawab dengan tepat, atau peti ini akan menggigit.</p>
+  <p class="progress" id="progress"></p>
+  <p class="q" id="qtext"></p>
+  <ul class="opts" id="opts"></ul>
+  <p class="msg" id="quizMsg" role="status"></p>
+</section>
+
+<section class="panel reveal hidden" id="reveal">
+  <p id="revealText"></p>
+  <p id="revealLink"></p>
+</section>
+</main>
+
+<script>
+const PW_HASH="a15129801b5a4ed3cd0f70234a0259fc5e368965fac5fdb7a8be21aa706ad06f";
+const DECOY_HASH="4e66bf488e95a3b95a9ebdb299791c8a818d505e1652de6f673ed45d52cca3c8";
+const CIPHER="7/nLUMcAYEOfk+3dqglRye/jZexy4Us7acF9U2Cllvsgn6jGXGVWlKhqLDA0K+yVuS10CwlS1rgv/xgogOvCCo/vR6x1prPSMsiCviPWNzOYaX0EgNgHIDwBbJzLKhQR9REELU1whAq5uurxGpFqH2wAaYvgiUCsgjo/L7fXU7dkNmp6iyDc9MnWDWg7rBhZrjI9U09WmIzm5Nnp7QKANZH1OWuRmIfry6sngGkW2zJreRVaI5kLK5vi4GMs2g7+TdckwcuKxw5xrHKSnUPmQVvmpA==";
+const CORRECT={"q1":"ae051ff707c9574241f322b7806f7ae66a9a9f10c43fd342d3339930bceb8cda","q2":"a65159c53aa91ad7ec8a4f2164af713f3d15cf2cb8599aa316a136ad0f8483db","q3":"9cc6c1f649ad16ee591ec3820074811c54f676dfec02197a3bd23477516eb038","q4":"773017f7778f4b23f7474ba85ba31ea91c6912e9ce3fa678462564c0e466061e","q5":"1866a4112f73f8fdd0a4bd479e9dafef7593bcce784b58a18985bbe41fa5ca36"};
+const QUESTIONS=[{"id":"q1","text":"Dorongan untuk ikut membantu orang yang sedang kesulitan termasuk jenis empati yang mana?","options":[{"id":"a","text":"Empati kognitif"},{"id":"b","text":"Empati afektif"},{"id":"c","text":"Empati kompasional"},{"id":"d","text":"Simpati"}]},{"id":"q2","text":"Mana yang BUKAN hambatan dalam pengambilan keputusan?","options":[{"id":"a","text":"Egosentris"},{"id":"b","text":"Wishful thinking"},{"id":"c","text":"Batas waktu"},{"id":"d","text":"Konsensus"}]},{"id":"q3","text":"Siapa yang bertugas membantu Dansus berkoordinasi dengan pasukan di zonanya?","options":[{"id":"a","text":"Koordinator lapangan"},{"id":"b","text":"Koordinator zona"},{"id":"c","text":"Komandan lapangan medik"},{"id":"d","text":"PJ pos"}]},{"id":"q4","text":"Dalam tes KOMPAK, mengapa kronologi kejadian dicatat dari awal sampai akhir?","options":[{"id":"a","text":"Karena krusial untuk diberikan saat pasien dialihkan ke profesional"},{"id":"b","text":"Supaya pasien bisa pulang lebih cepat"},{"id":"c","text":"Karena obat harus diberikan menurut urutan kejadian"},{"id":"d","text":"Untuk menentukan medik mana yang menangani"}]},{"id":"q5","text":"Seperti apa tanda medik untuk PJ tandu?","options":[{"id":"a","text":"Segitiga dari ibu jari dan telunjuk kedua tangan, telapak terbuka"},{"id":"b","text":"Tangan kiri dikepal dan diangkat, tangan kanan memegang pergelangan kiri"},{"id":"c","text":"Kedua tangan di samping kepala, jempol dibuka, empat jari lain dikepal"},{"id":"d","text":"Tangan kiri diangkat tanpa dikepal, tangan kanan memegang pergelangan kiri"}]}];
+
+const enc=new TextEncoder(), dec=new TextDecoder();
+const $=id=>document.getElementById(id);
+async function sha(s){const b=await crypto.subtle.digest("SHA-256",enc.encode(s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("");}
+function norm(s){return s.toUpperCase().replace(/[^A-Z]/g,"");}
+function b64(s){return Uint8Array.from(atob(s),c=>c.charCodeAt(0));}
+async function open(secret){
+  const raw=b64(CIPHER), salt=raw.slice(0,16), iv=raw.slice(16,28), data=raw.slice(28);
+  const km=await crypto.subtle.importKey("raw",enc.encode(secret),"PBKDF2",false,["deriveKey"]);
+  const key=await crypto.subtle.deriveKey({name:"PBKDF2",salt,iterations:100000,hash:"SHA-256"},km,{name:"AES-GCM",length:256},false,["decrypt"]);
+  return JSON.parse(dec.decode(await crypto.subtle.decrypt({name:"AES-GCM",iv},key,data)));
+}
+
+let password="", picked=[], qi=0;
+
+$("ucap").addEventListener("click",tryPassword);
+$("kata").addEventListener("keydown",e=>{if(e.key==="Enter")tryPassword();});
+
+async function tryPassword(){
+  const v=norm($("kata").value), msg=$("gateMsg");
+  msg.className="msg";
+  if(!v){msg.textContent="Gerbang menunggu sebuah kata.";return;}
+  const h=await sha(v);
+  if(h===PW_HASH){
+    password=v;
+    $("gate").classList.add("hidden");
+    $("doors").classList.add("open");
+    setTimeout(()=>{$("quiz").classList.remove("hidden");startQuiz();},900);
+  }else if(h===DECOY_HASH){
+    msg.className="msg bad";
+    msg.textContent="Kata itu tertulis dengan tinta yang tak kelihatan. Flamme tidak pernah menulisnya, dan gerbang ini bisa membedakan orang yang membaca dari orang yang hanya menyalin.";
+  }else{
+    msg.className="msg bad";
+    msg.textContent="Gerbang tidak mengenal kata itu. Periksa lagi rune dan tabel Flamme.";
+  }
+}
+
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+function startQuiz(){picked=[];qi=0;$("quizMsg").textContent="";showQuestion();}
+
+function showQuestion(){
+  const q=QUESTIONS[qi];
+  $("progress").textContent="Pertanyaan "+(qi+1)+" dari "+QUESTIONS.length;
+  $("qtext").textContent=q.text;
+  const ul=$("opts");ul.innerHTML="";
+  for(const o of shuffle(q.options)){
+    const li=document.createElement("li"),b=document.createElement("button");
+    b.type="button";b.textContent=o.text;
+    b.addEventListener("click",()=>answer(q,o,b));
+    li.appendChild(b);ul.appendChild(li);
+  }
+}
+
+async function answer(q,o,btn){
+  const ok=(await sha(q.id+":"+o.id))===CORRECT[q.id];
+  const panel=$("quiz"),msg=$("quizMsg");
+  if(ok){
+    picked.push(o.id);qi++;msg.className="msg";msg.textContent="";
+    if(qi<QUESTIONS.length){showQuestion();}else{finish();}
+  }else{
+    panel.classList.remove("shake");void panel.offsetWidth;
+    panel.classList.add("shake","bitten");
+    msg.className="msg bad";
+    msg.textContent="Peti itu ternyata mimic dan kamu digigit. Kembali ke pertanyaan pertama, dan susunan pilihannya sudah diacak.";
+    setTimeout(()=>{panel.classList.remove("bitten");startQuiz();msg.className="msg bad";msg.textContent="Peti itu ternyata mimic dan kamu digigit. Kembali ke pertanyaan pertama, dan susunan pilihannya sudah diacak.";},1300);
+  }
+}
+
+async function finish(){
+  try{
+    const data=await open(password+"|"+picked.join(""));
+    $("quiz").classList.add("hidden");
+    $("reveal").classList.remove("hidden");
+    $("revealText").textContent=data.text;
+    if(data.url){
+      const a=document.createElement("a");a.href=data.url;a.target="_blank";a.rel="noopener";a.className="link";a.textContent=data.label||"Lanjut";
+      $("revealLink").appendChild(a);
+    }
+  }catch(e){
+    $("quizMsg").className="msg bad";
+    $("quizMsg").textContent="Peti terkunci. Ada sesuatu yang tidak cocok, coba ulang dari gerbang.";
+  }
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
