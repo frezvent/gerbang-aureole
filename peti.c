@@ -48,7 +48,8 @@ int main()
     hasil[n - 1] = '\0';
 
     printf("Titik yang sembuh: %s\n", hasil);
-    printf("Datanglah saat matahari terbenam pada 21 Desember 2026.\n");
+    printf("Hari itu adalah jumlah semua digit kode petimu, dikurangi jumlah pembawa dari tungku (NADH, FADH2, dan GTP).\n");
+    printf("Bulannya adalah bulan penutup tahun. Datanglah saat matahari terbenam.\n");
     printf("Cari sendiri jamnya untuk kota itu, lalu kabari sang cahaya.\n");
 
     return 0;
