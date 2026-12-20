@@ -4,6 +4,12 @@
 /* Peti Mimic milik rombongan Himmel */
 /* Mimic ini menyamar jadi peti. Isinya hanya terbaca oleh kunci yang tepat. */
 
+/* Catatan Flamme di tepi halaman:
+   Peti ini pernah terkena sihir mutasi di dua tempat.
+   Pertama, mantra pembacanya berhenti satu huruf lebih awal, dan penutup katanya ikut salah tempat.
+   Kedua, kunci kata dibaca dengan putaran yang lebih pendek daripada kata itu sendiri.
+   Kalau isi peti masih berupa huruf acak atau terpotong, berarti salah satunya belum kamu perbaiki. */
+
 int main()
 {
     int kode;
