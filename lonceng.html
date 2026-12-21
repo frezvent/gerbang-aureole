@@ -133,9 +133,9 @@ function parseJam(text){
 function petunjuk(m){
   if(m<720)return "Itu masih pagi. Cahaya belum bergerak ke barat, dan kau menyebut jam yang terlalu jauh dari tempat ia jatuh.";
   if(m<990)return "Terlalu awal. Langit masih terang benderang dan bayanganmu belum cukup panjang untuk menunjuk ke titik itu. Dekatilah jam jatuhnya cahaya, lalu pikirkan kapan seseorang yang suka datang lebih awal akan tiba.";
-  if(m<1050)return "Hampir, tapi kau datang terlalu dekat dengan saat cahaya itu jatuh. Sang cahaya tiba jauh lebih awal dari itu.";
-  if(m<1080)return "Itulah saat bulat itu jatuh. Tapi sang cahaya tidak pernah menunggu di saat itu. Ia selalu tiba selama satu putaran jarum panjang sebelumnya, dan di sana ia menunggumu.";
-  if(m<1140)return "Kau menyebut saat panggilan yang menyusul sesudahnya. Bukan itu yang kumaksud. Cari saat bulat itu sendiri menyentuh garis di barat, lalu ingat bahwa sang cahaya tiba lebih awal darinya.";
+  if(m<1080)return "Hampir, tapi kau datang terlalu dekat dengan saat cahaya itu jatuh. Sang cahaya tiba lebih awal dari itu, lebih awal dari satu putaran jarum panjang.";
+  if(m<=1095)return "Benar, itulah saat bulat itu jatuh. Tapi sang cahaya tidak pernah menunggu di saat itu. Ia selalu tiba satu putaran jarum panjang sebelumnya, ditambah setengah putaran lagi, dan di sana ia menunggumu.";
+  if(m<1140)return "Cahaya itu sudah jatuh lebih dulu. Sang cahaya tidak menunggu sesudahnya. Kembalilah ke saat sebelum bulat itu menyentuh garis.";
   return "Langit sudah gelap. Cahaya itu telah jatuh dan halaman yang robek mulai menjadi abu. Kembalilah ke saat sebelum ia jatuh.";
 }
 async function ucap(){
