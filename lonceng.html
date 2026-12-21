@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Lonceng Terakhir</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Marcellus&display=swap" rel="stylesheet">
+<style>
+/* Layout: satu kolom sempit di tengah langit malam, dua daun gerbang membuka ke arah kuis. */
+:root{
+  --ink:#0b1020;
+  --night:#121a33;
+  --moon:#e8efff;
+  --mist:#9aa8cc;
+  --flower:#a8e6d6;
+  --bite:#e0736b;
+  --display:"Marcellus","Palatino Linotype",Georgia,serif;
+  --body:"EB Garamond",Georgia,"Times New Roman",serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{
+  background:
+    radial-gradient(1.5px 1.5px at 12% 18%,#fff8 50%,transparent 51%),
+    radial-gradient(1px 1px at 28% 62%,#fff7 50%,transparent 51%),
+    radial-gradient(1.5px 1.5px at 47% 12%,#fff9 50%,transparent 51%),
+    radial-gradient(1px 1px at 63% 44%,#fff6 50%,transparent 51%),
+    radial-gradient(1.5px 1.5px at 78% 22%,#fff8 50%,transparent 51%),
+    radial-gradient(1px 1px at 88% 70%,#fff7 50%,transparent 51%),
+    radial-gradient(1px 1px at 36% 86%,#fff6 50%,transparent 51%),
+    linear-gradient(180deg,var(--ink),var(--night));
+  color:var(--moon);
+  font-family:var(--body);
+  font-size:19px;
+  line-height:1.55;
+}
+main{max-width:34rem;margin:0 auto;padding:2.5rem 1.25rem 4rem}
+h1{font-family:var(--display);font-weight:400;font-size:2.4rem;letter-spacing:.04em;margin:0 0 .25rem;text-wrap:balance}
+.sub{color:var(--mist);font-style:italic;margin:0 0 2rem}
+.panel{border:1px solid #9aa8cc33;background:#ffffff08;border-radius:6px;padding:1.4rem 1.4rem 1.6rem}
+.panel p{margin:0 0 1rem}
+label{display:block;font-family:var(--display);letter-spacing:.06em;color:var(--flower);margin-bottom:.5rem}
+input[type=text]{width:100%;background:#0b1020aa;border:1px solid #9aa8cc66;border-radius:4px;color:var(--moon);font:inherit;font-size:1.15rem;letter-spacing:.12em;text-transform:uppercase;padding:.7rem .8rem}
+input[type=text]:focus-visible,button:focus-visible{outline:2px solid var(--flower);outline-offset:2px}
+button{font:inherit;cursor:pointer;border-radius:4px}
+.go{margin-top:.9rem;background:var(--flower);color:var(--ink);border:0;padding:.65rem 1.3rem;font-family:var(--display);letter-spacing:.08em}
+.go:hover{filter:brightness(1.08)}
+.msg{min-height:1.6em;margin:.9rem 0 0;color:var(--mist);font-style:italic}
+.msg.bad{color:var(--bite)}
+.doors{position:relative;height:9rem;margin:0 0 1.5rem;overflow:hidden;border-radius:6px;border:1px solid #9aa8cc33;background:#05080f}
+.door{position:absolute;top:0;bottom:0;width:50%;background:linear-gradient(90deg,#1b2548,#232f5c);transition:transform 1.6s cubic-bezier(.65,0,.25,1)}
+.door.l{left:0;border-right:1px solid #9aa8cc55}
+.door.r{right:0;border-left:1px solid #9aa8cc55}
+.doors .glow{position:absolute;inset:0;background:radial-gradient(60% 90% at 50% 100%,#a8e6d655,transparent 70%);opacity:0;transition:opacity 1.6s}
+.doors.open .l{transform:translateX(-100%)}
+.doors.open .r{transform:translateX(100%)}
+.doors.open .glow{opacity:1}
+.hidden{display:none!important}
+.progress{color:var(--mist);font-size:.95rem;margin:0 0 .6rem;letter-spacing:.04em}
+.q{font-size:1.2rem;margin:0 0 1rem}
+.opts{display:grid;gap:.6rem;margin:0;padding:0;list-style:none}
+.opts button{width:100%;text-align:left;background:#0b1020aa;color:var(--moon);border:1px solid #9aa8cc55;padding:.7rem .9rem}
+.opts button:hover{border-color:var(--flower)}
+.shake{animation:shake .5s}
+@keyframes shake{20%{transform:translateX(-8px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(3px)}}
+.bitten{border-color:var(--bite)!important}
+.reveal a{color:var(--flower)}
+.reveal .link{display:inline-block;margin-top:.4rem;padding:.6rem 1.1rem;border:1px solid var(--flower);border-radius:4px;text-decoration:none;font-family:var(--display);letter-spacing:.06em}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+#jam{text-transform:none;letter-spacing:.06em}
+#nama2{text-transform:none;letter-spacing:.04em}
+.ok{color:var(--flower)}
+</style>
+</head>
+<body>
+<main>
+<h1>Lonceng Terakhir</h1>
+<p class="sub">Satu denting lagi, dan halaman yang robek akan menyatu.</p>
+
+<div class="doors" id="doors" aria-hidden="true"><div class="glow"></div><div class="door l"></div><div class="door r"></div></div>
+
+<section class="panel" id="panelIsi">
+  <p>Lonceng ini hanya berdenting bagi yang tahu kapan sang cahaya menunggunya. Sebutkan jamnya dengan angka, jam lalu menit. Lonceng ini mendengar dengan teliti.</p>
+  <label for="nama2">Siapa yang membunyikan lonceng? (nama rombongan)</label>
+  <input type="text" id="nama2" autocomplete="off" maxlength="40">
+  <label for="jam" style="margin-top:1rem">Jam</label>
+  <input type="text" id="jam" autocomplete="off" spellcheck="false" maxlength="20">
+  <button class="go" id="ucap" type="button">Bunyikan</button>
+  <p class="msg" id="msg" role="status"></p>
+</section>
+
+<section class="panel hidden" id="selesai">
+  <p class="ok">Lonceng itu berdenting sekali, jernih dan panjang.</p>
+  <p>Halaman yang robek menyatu kembali di tanganmu, dan semua yang kau susun satu per satu akhirnya tersambung. Jam itu tepat. Di titik yang sudah sembuh, sang cahaya sedang menunggumu.</p>
+  <p>Datanglah, dan ceritakan bagaimana kau sampai ke sini.</p>
+</section>
+</main>
+<script>
+const OK=["a3bfc4cab706d2e7c264eb93a6f2c72f40ba5af8a32730128135c43816a6f38b", "a140aec34234b0de39b8f80125d4eaa951bb4dd2c8228001feb2efe1cff60d98", "b5e807ed95f2c9cdb8f1bd5f593840d67da2ddbf57e516b333a4e005eda9d155", "8252bba2065be570277860dffe0acb8855d522c6a35531ba251e0262b5b461ce", "a8c2b781cee194efb50c1c9a0292ab1a06e337fe9cf48b86383d39c898e0b3ae", "d1d016fc8382855d7a718955b311920fb0a457bf9a61d7b8e7626ef22fcf62a3", "fb6a21526fc188fb2070559fc33174445d9006e3e6537296fda69bbbfa7a6f8c", "1a3b895407daf451cd2db3e23d8dad6909bebc16063134c4ec7a978bd75c97a7", "973868f37ae8cc780d7d1d5d44a553de39ee607b3faf4b0cd60eaf86eff88261", "a95650ce98dc0ef81389e4c7c381ee778f3ec5d6259a1bcbbc5cf1c5a4c0ae43", "29c9b57e49004d55f3c15daf16bd5f6624c13a60a2a2080a682e82f28f4dc1fa", "6f1c4e96eca61f32b34b625f442b58961e7ed4aae58bb88130553237cc051c51", "6cdfcfccc0ca6182fc185f49a5a4b1c6759b084b9875de7638e86b3dacee7d67", "e7d889ac4d8e1c0fca11158eb4d145777148d47f4eac3a5776d8b06ae94d4b13", "95a86e637afa82c3e16c7a0af05e6c34e06f0f9696deed357c57df5586fae48f", "8c8b1523f2f92bb5a347bdf9ff2c755e4459ae1b932a51a56c4de5a6521e57ef", "c988e7896edf9aa48322c59c189910060a5dfce63b07380c512648ae7bc5abb6", "0a31d2f85976cec34698c6c37174d4180ef62965bcf7ca769bda84a9260d0a3c", "1222b3eb28568e5c909b43336b66780d0a06f881a091c911fc4ebbd2e5046855", "24f3fddf8ec257e0d6530d9a19b24f0d190b9927bcc99cd20d25b3ea4063d12a", "835eca3716a53c27a0e93ada5c4afb1a2233502150055521f4f34737983cd086", "727dea8be6c9715ebeed255d3f63aee84a94a8fd894f64348d051e67f0304d9f", "e19404ac9380d1b41bd5c73704d542cbe916d30ed858194b8364f73fb1e2de29", "3c044ef4cb156f6e69504cdc3878a23c5dca57b4c52f9784e784a978b11de74f", "44b41b09605c4bbef17a2436376d15b24a5298da748a65567983b9f76f095a44", "a9d2a2b1d2a2371ac8bc4d472cf0885bf1d28f08d8d1de3cbdbbde4542dfdadf", "d84395ab1dc8364fe47df465b3fa085dedf8115b0f004b7ef09a314da0f0971b", "16dd6a79745f59505c38ee921ae1e65bfdb2a1c933cf80b825b7c11086bba017", "fce666555ea7278f57b9a7d0e2f94668031c229a8b5ed77975f84c5b6e4f7bf0", "7ba3f5fb05326ffef6bccb2e502f305b662d03899e4e4eb943e5f66313bb4c79", "8d43f1fb268bf09a055aa59f513b09a439a6afd134330599b11c3f8ca8ec28bd"];
+const FORM_URL="https://docs.google.com/forms/d/e/1FAIpQLSdq4mKoeVF8mjRlrtgNuaDpyKaNQilzPdxx6YREgp2TCzLAKA/formResponse";
+const enc=new TextEncoder();
+const $=id=>document.getElementById(id);
+async function sha(s){const b=await crypto.subtle.digest("SHA-256",enc.encode(s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("");}
+function catat(kejadian,detail){
+  try{
+    const f=new FormData();
+    f.append("entry.962304613",($("nama2").value||"").trim().slice(0,40)||"(tanpa nama)");
+    f.append("entry.1611289283",kejadian);
+    f.append("entry.1542865241",String(detail||"").slice(0,200));
+    fetch(FORM_URL,{method:"POST",mode:"no-cors",body:f,keepalive:true}).catch(()=>{});
+  }catch(e){}
+}
+function parseJam(text){
+  const t=String(text||"").toLowerCase();
+  let hh,mm;
+  const g=t.match(/(\d{1,2})\s*[.:,h\s]\s*(\d{1,2})/);
+  if(g){hh=parseInt(g[1],10);mm=parseInt(g[2],10);}
+  else{
+    const d=t.replace(/\D/g,"");
+    if(d.length===4){hh=parseInt(d.slice(0,2),10);mm=parseInt(d.slice(2),10);}
+    else if(d.length===3){hh=parseInt(d.slice(0,1),10);mm=parseInt(d.slice(1),10);}
+    else if(d.length>=1&&d.length<=2){hh=parseInt(d,10);mm=0;}
+    else return null;
+  }
+  if(/pm|sore|petang|malam/.test(t)&&hh<12)hh+=12;
+  if(!(hh>=0&&hh<24&&mm>=0&&mm<60))return null;
+  return hh*60+mm;
+}
+function petunjuk(m){
+  if(m<720)return "Itu masih pagi. Cahaya belum bergerak ke barat, dan kau menyebut jam yang terlalu jauh dari tempat ia jatuh.";
+  if(m<990)return "Terlalu awal. Langit masih terang benderang dan bayanganmu belum cukup panjang untuk menunjuk ke titik itu. Dekatilah jam jatuhnya cahaya, lalu pikirkan kapan seseorang yang suka datang lebih awal akan tiba.";
+  if(m<1050)return "Hampir, tapi kau datang terlalu dekat dengan saat cahaya itu jatuh. Sang cahaya tiba jauh lebih awal dari itu.";
+  if(m<1080)return "Itulah saat bulat itu jatuh. Tapi sang cahaya tidak pernah menunggu di saat itu. Ia selalu tiba selama satu putaran jarum panjang sebelumnya, dan di sana ia menunggumu.";
+  if(m<1140)return "Kau menyebut saat panggilan yang menyusul sesudahnya. Bukan itu yang kumaksud. Cari saat bulat itu sendiri menyentuh garis di barat, lalu ingat bahwa sang cahaya tiba lebih awal darinya.";
+  return "Langit sudah gelap. Cahaya itu telah jatuh dan halaman yang robek mulai menjadi abu. Kembalilah ke saat sebelum ia jatuh.";
+}
+async function ucap(){
+  const msg=$("msg"),v=$("jam").value;
+  msg.className="msg";
+  const m=parseJam(v);
+  if(m===null){msg.className="msg bad";msg.textContent="Lonceng tidak mengerti jam yang kau ucapkan. Sebutkan dengan angka, jam lalu menit, misalnya 09.15.";return;}
+  const ok=OK.includes(await sha("mnt:"+m));
+  if(ok){
+    catat("lonceng_benar",v);
+    $("panelIsi").classList.add("hidden");
+    $("doors").classList.add("open");
+    setTimeout(()=>{$("selesai").classList.remove("hidden");},900);
+  }else{
+    catat("lonceng_salah",v);
+    msg.className="msg bad";
+    msg.textContent=petunjuk(m);
+  }
+}
+$("ucap").addEventListener("click",ucap);
+$("jam").addEventListener("keydown",e=>{if(e.key==="Enter")ucap();});
+</script>
+</body>
+</html>
